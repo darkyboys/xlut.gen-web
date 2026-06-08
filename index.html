@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>XLUT.GEN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- LEFT -->
+  <div class="panel left">
+
+    <h1>🎨 XLUT.GEN</h1>
+
+    <input type="file" id="upload">
+
+    <div class="canvas-wrap">
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <button id="exportBtn">📦 Export .cube</button>
+
+    <button id="saveProject">Save Project</button>
+
+
+    <input type="file" id="loadProject" accept=".json">
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="panel right">
+
+    <h2>🎯 Mappings</h2>
+
+    <label>Input</label>
+    <input type="color" id="inputColor">
+
+    <label>Output</label>
+    <input type="color" id="outputColor">
+
+    <label>Range</label>
+    <input type="range" id="range" min="0.05" max="1" step="0.01" value="0.3">
+
+    <button id="addMapping">➕ Add Mapping</button>
+
+    <h3>Stack</h3>
+    <ul id="mappingList"></ul>
+
+    <hr>
+
+    <h2>📈 Curves</h2>
+
+    <div class="curve-buttons"></div>
+
+    <button onclick="addNewCurve()">➕ Add Curve</button>
+
+    <div class="curve-actions">
+      <button onclick="resetCurve()">🔄 Reset</button>
+      <button onclick="deletePoint()">🗑 Delete Point</button>
+    </div>
+
+    <canvas id="curveCanvas" width="260" height="260"></canvas>
+
+    <div class="curve-labels">
+      <span>0</span>
+      <span>0.5</span>
+      <span>1</span>
+    </div>
+
+    <hr>
+
+    <label>Gamma</label>
+    <input type="range" id="gammaControl" min="0.1" max="3" step="0.01" value="2.2">
+
+    <div id="gradeControls" style="margin-top:10px; padding:10px; border:1px solid #333;">
+
+  <h3>Color Grade</h3>
+
+  <label>Brightness</label>
+  <input id="brightness" type="range" min="-1" max="1" step="0.01" value="0">
+
+  <label>Contrast</label>
+  <input id="contrast" type="range" min="-1" max="1" step="0.01" value="0">
+
+  <label>Saturation</label>
+  <input id="saturation" type="range" min="-1" max="1" step="0.01" value="0">
+
+  <label>Temperature</label>
+  <input id="temperature" type="range" min="-1" max="1" step="0.01" value="0">
+
+  <label>Tint</label>
+  <input id="tint" type="range" min="-1" max="1" step="0.01" value="0">
+
+</div>
+
+
+
+<div id="satPanel">
+  <h3>Saturation Nodes</h3>
+
+  <input id="satColor" type="color">
+
+  <input id="satStrength" type="range" min="-1" max="1" step="0.01" value="0.5">
+
+  <input id="satRange" type="range" min="0" max="1" step="0.01" value="0.3">
+
+  <button id="addSat">Add Sat Node</button>
+
+  <div id="satList"></div>
+</div>
+
+
+
+
+<div id="globalOverlayPanel">
+  <h3>Global Overlay</h3>
+
+  <input id="overlayColor" type="color">
+
+  <input id="overlayOpacity" type="range" min="0" max="1" step="0.01" value="0">
+
+  <label>
+    <input id="overlayEnable" type="checkbox">
+    Enable Overlay
+  </label>
+</div>
+  </div>
+</div>
+
+<script src="colorEngine.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
