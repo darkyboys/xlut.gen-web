@@ -218,9 +218,15 @@ window.renderMappings=function(){
 
 
 
+    // const restColor=document.createElement("input");
+    // restColor.type="color";
+    // restColor.value="#000000";
     const restColor=document.createElement("input");
     restColor.type="color";
-    restColor.value="#000000";
+    restColor.value=rgbToHex(
+      m.restTint || [0,0,0]
+    );
+
 
     const restStrength=document.createElement("input");
     restStrength.type="range";
@@ -562,7 +568,18 @@ function renderSatNodes(){
       trigger();
     };
 
-    box.append(del,str,rng);
+
+    const color=document.createElement("input");
+
+    color.type="color";
+    color.value=rgbToHex(s.input);
+
+    color.oninput=()=>{
+      s.input=hexToRgb(color.value);
+      trigger();
+    };
+
+    box.append(del,color,str,rng);
     list.appendChild(box);
   });
 }
@@ -672,6 +689,12 @@ function loadProject(engine,file){
     engine.temperature=data.temperature;
     engine.tint=data.tint;
 
+    document.getElementById("brightness").value=engine.brightness;
+    document.getElementById("contrast").value=engine.contrast;
+    document.getElementById("saturation").value=engine.saturation;
+    document.getElementById("temperature").value=engine.temperature;
+    document.getElementById("tint").value=engine.tint;
+
 /* =========================
    CURVES
 ========================= */
@@ -701,14 +724,35 @@ function loadProject(engine,file){
 ========================= */
 
     engine.globalOverlay=data.globalOverlay || {
-      enabled:false,
-      color:[0,0,0],
-      opacity:0
-    };
+          enabled:false,
+          color:[0,0,0],
+          opacity:0
+        };
 
-/* refresh UI if you have render functions */
+    /* refresh UI if you have render functions */
     if(typeof renderMappings==="function") renderMappings();
     if(typeof renderSatNodes==="function") renderSatNodes();
+
+    document.getElementById("brightness").value=engine.brightness;
+    document.getElementById("contrast").value=engine.contrast;
+    document.getElementById("saturation").value=engine.saturation;
+    document.getElementById("temperature").value=engine.temperature;
+    document.getElementById("tint").value=engine.tint;
+
+    document.getElementById("overlayEnable").checked=
+    engine.globalOverlay.enabled;
+
+    document.getElementById("overlayOpacity").value=
+    engine.globalOverlay.opacity;
+
+    document.getElementById("overlayColor").value=
+    rgbToHex(engine.globalOverlay.color);
+
+    renderCurveUI();
+    drawCurve();
+    trigger();
+    console.log(data.mappings[0].restTint);
+    console.log(rgbToHex([0,0.23921568627450981,0.27450980392156865]));
   };
 
   reader.readAsText(file);
